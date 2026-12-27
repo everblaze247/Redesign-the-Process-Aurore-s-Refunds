@@ -26,6 +26,9 @@ Measure an apparel retailer's refund process from its event log in SQL, draw it 
 
 
 
+
+
+
 The total time inside Aurore for a typical refund: 9.94 days
 
 The step that waits longest: Label_created step
