@@ -72,6 +72,17 @@ My discovery notes covering interviews with the selected stakeholders did not ex
 
 To be fair to the people involved in the interviews and their claims. It can be concluded that the warehouse is right about most of the year ((finance delay days (3.83 days) was bigger than inspection delay days (2.26 days)) but wrong about January where the reverse is the case (inspection delay days (4.75 days) was bigger than finance delay days (3.82 days)).
 
+## TO-BE:
+
+The constraints
+My discovery notes should hold two rules that any to-be must respect: a control, finance will not give up, with an amount attached, and a deadline for paying refunds. 
+
+"What I would ask next time": The question I would ask and to whom: who controls refund payments, and are there rules or deadlines on how fast a refund must be paid? 
+
+David Morel, finance controller, reviews every refund over $500 himself, on Thursday afternoons, and it stays: it answers an audit finding. Refunds must be paid within 14 days of the returned item arriving: company terms, written from consumer law, and customers quote it to support.
+
+
+
 
 
 
