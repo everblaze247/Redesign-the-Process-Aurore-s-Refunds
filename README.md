@@ -82,6 +82,43 @@ My discovery notes should hold two rules that any to-be must respect: a control,
 David Morel, finance controller, reviews every refund over $500 himself, on Thursday afternoons, and it stays: it answers an audit finding. Refunds must be paid within 14 days of the returned item arriving: company terms, written from consumer law, and customers quote it to support.
 
 
+<img width="4880" height="4024" alt="image" src="https://github.com/user-attachments/assets/864e510c-4874-457d-bd79-f59bdfbc1b2e" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Shown above is the to-be map
+
+Three lines on what changes, in which lane, and who does the new work: 
+An actual control limit of refunds over $500 are sent to the Finance Controller.
+
+A refund deadline of 14 days was also added to the map in the Finance lane.
+
+All other items remained as there were in the as-is map.
+
+The expected gain, as a small table: today, the reference rule, your design if different, for the median, the P90 and the deadline breaches;
+
+In acknowledging the expected gain, before anyone builds anything, last year will be replayed with the new rule. 
+
+To compare designs, everyone first runs one common rule, the reference rule: a refund up to $500 leaves Aurore one day after its inspection, as if it were approved the day it is inspected and paid the next morning; a refund above $500 keeps its 2025 timeline, review included.
+
+what it does not fix: On the same timeframe,  how many refunds would still have taken more than 14 days from the parcel arriving, and what share? Answer is the breaches amounted to about 136 cases. Goal will be to keep these breaches to a minimum.
+
+Under my newly drawn to-be map, the August anomaly would  be corrected: August value will fall in line with the precedent set by the adjacent months of July and September.
+
+Also, the January value will remain the same since its bigger value is anticipated due to it being a peak period month.
+
+
 
 
 
