@@ -148,4 +148,54 @@ day	                          approvals
 2025-07-25	                     43
 2025-07-29	                     37
 
+T1. Refund time under the reference rule
+Post refunds of 2025 (the five spellings, one return per order, as in the baseline): the median and the 90th percentile from the parcel arriving to the refund, under the reference rule.
+
+Expected columns: p50_days, p90_days (one row). Expected: 2.2 and 6.3, against 5.8 and 10.0 today.
+
+  SQL QUERY
+WITH r AS (
+SELECT * FROM returns
+WHERE id IN (SELECT MIN(id) FROM returns GROUP BY order_id)
+AND channel = 'post' AND LOWER(status) IN ('refunded', 'refund_done', 'refund done')
+), i AS (
+SELECT return_id, MAX(event_at) AS inspected_at FROM return_events WHERE step = 'inspected' GROUP BY return_id
+)
+SELECT r.id, r.refund_amount, r.received_at, i.inspected_at, r.refunded_at
+FROM r JOIN i ON i.return_id = r.id
+LIMIT 10;
+
+OUTPUT
+id	           refund_amount	         received_at	       inspected_at	         refunded_at
+51054	           113.63	             2025-01-06 07:00:00	 2025-01-08 08:17:43	 2025-01-13 10:07:32
+51058	            61.33	             2025-01-06 07:00:00	 2025-01-10 08:54:20	 2025-01-13 10:25:01
+51060	            89.84	             2025-01-03 07:06:21	 2025-01-06 08:16:35	 2025-01-08 09:16:41
+51061	            112.8	             2025-01-03 14:32:40	 2025-01-08 08:41:08	 2025-01-13 10:44:22
+51062	            68.98	             2025-01-06 07:00:00	 2025-01-08 08:03:06	 2025-01-13 09:01:09
+51064	            74.78	             2025-01-06 07:00:00	 2025-01-07 08:49:56	 2025-01-08 09:24:56
+51065	            38.89	             2025-01-06 07:00:00	 2025-01-14 12:28:22	 2025-01-20 10:02:38
+51066	            66.07	             2025-01-03 14:10:56	 2025-01-10 08:02:49	 2025-01-13 10:00:14
+51069	            56.41	             2025-01-06 07:33:35	 2025-01-20 08:00:00	 2025-01-22 09:12:11
+51078	            82.67	             2025-01-07 14:11:09	 2025-01-13 12:50:26	 2025-01-20 10:04:23
+
+T2. The deadline under the reference rule
+On the same t: how many refunds would still have taken more than 14 days from the parcel arriving, and what share.
+
+Expected columns: breaches, breach_pct (one row). Expected: 54 and 1.6%, against 136 and 4.1% today.
+
+  SQL QUERY
+WITH r AS (
+SELECT * FROM returns
+WHERE id IN (SELECT MIN(id) FROM returns GROUP BY order_id)
+AND channel = 'post' AND LOWER(status) IN ('refunded', 'refund_done', 'refund done')
+)
+SELECT SUM(julianday(refunded_at) - julianday(received_at) > 14) AS breaches FROM r;
+
+OUTPUT
+breaches
+136
+
+
+
+
 
