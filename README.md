@@ -51,5 +51,27 @@ In contrast to the above witnessed trend, examining the total amount of refunds 
 
 It was revealed that for these same two legs (inspection leg and finance leg), their fortunes changed in January 2025. In other words, out of 281 total refunds recorded in January 2025, the inspection leg of the refund took an average of 4.75 days which was noticeably bigger than the finance leg which took an average of 3.82 days. 
 
+What happened in August?
+Examining the curious case of August 2025. In the baseline, refund contacts jumped in August (21.1 a day, against 12.7 in July and 8.2 in September), and nobody could say why (D3). 
+
+The days in August 2025 on which refunds were approved are listed below, with the weekday and the number of approvals.
+
+day	              approvals
+2025-07-01	      31
+2025-07-08	      65
+2025-07-11	      44
+2025-07-15	      47
+2025-07-18	      41
+2025-07-22	      48
+2025-07-25	      43
+2025-07-29	     37
+
+Compared with July (the default query) and September, 2025, the refund contacts for August 2025 were noticeably higher.  
+
+My discovery notes covering interviews with the selected stakeholders did not explain the abnormality of the August month. I have therefore written down the question for next time, and to whom it would be addressed to: i.e. whoever decides when the payment file runs?
+
+To be fair to the people involved in the interviews and their claims. It can be concluded that the warehouse is right about most of the year ((finance delay days (3.83 days) was bigger than inspection delay days (2.26 days)) but wrong about January where the reverse is the case (inspection delay days (4.75 days) was bigger than finance delay days (3.82 days)).
+
+
 
 
