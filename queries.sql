@@ -74,3 +74,78 @@ OUTPUT
 weekday	       approvals
 2	              1647
 5	              1670
+
+D1. Which leg is longer over the year?
+For refunded returns: the number of cases, the average of each leg in days, and the share of the time inside Aurore that the finance leg takes.
+
+Expected columns: cases, inspection_leg_days, finance_leg_days, finance_share_pct (one row). Expected: 3,317, 2.26, 3.83, 62.9.
+
+  SQL QUERY
+SELECT return_id,
+MAX(CASE WHEN step = 'parcel_received' THEN event_at END) AS received,
+MAX(CASE WHEN step = 'inspected' THEN event_at END) AS inspected,
+MAX(CASE WHEN step = 'refund_issued' THEN event_at END) AS issued
+FROM return_events
+GROUP BY return_id
+LIMIT 10;
+
+OUTPUT
+return_id	                                   received	                      inspected	                           issued
+51054	                                    2025-01-06 07:00:00	         2025-01-08 08:17:43	              2025-01-13 10:07:32
+51055	                                        null	                          null	                              null
+51058	                                    2025-01-06 07:00:00	         2025-01-10 08:54:20	              2025-01-13 10:25:01
+51060	                                    2025-01-03 07:06:21	         2025-01-06 08:16:35	              2025-01-08 09:16:41
+51061	                                    2025-01-03 14:32:40	         2025-01-08 08:41:08	              2025-01-13 10:44:22
+51062	                                    2025-01-06 07:00:00	         2025-01-08 08:03:06	              2025-01-13 09:01:09
+51064	                                    2025-01-06 07:00:00	         2025-01-07 08:49:56	              2025-01-08 09:24:56
+51065	                                    2025-01-06 07:00:00	         2025-01-14 12:28:22	              2025-01-20 10:02:38
+51066	                                    2025-01-03 14:10:56	         2025-01-10 08:02:49	              2025-01-13 10:00:14
+51069	                                    2025-01-06 07:33:35	         2025-01-20 08:00:00	              2025-01-22 09:12:11
+
+D2. Is it the same all year?
+The same two legs, by month of the parcel arriving.
+
+Expected columns: month, refunds, inspection_leg_days, finance_leg_days (12 rows). Expected for January: 281 refunds, 4.75 and 3.82.
+
+  SQL QUERY
+SELECT substr(event_at, 1, 7) AS month, COUNT(*) AS parcels
+FROM return_events WHERE step = 'parcel_received'
+GROUP BY month ORDER BY month;
+
+OUTPUT
+month	                             parcels
+2025-01	                           287
+2025-02	                           224
+2025-03	                           263
+2025-04	                           264
+2025-05	                           218
+2025-06	                           233
+2025-07	                           374
+2025-08	                           274
+2025-09	                           266
+2025-10	                           237
+2025-11	                           276
+2025-12	                           610
+
+D3. What happened in August?
+In the baseline, refund contacts jumped in August (21.1 a day, against 12.7 in July and 8.2 in September), and nobody could say why. List the days in August 2025 on which refunds were approved, with the weekday and the number of approvals.
+
+Expected columns: day, weekday, approvals (4 rows).
+
+  SQL QUERY
+SELECT substr(event_at, 1, 10) AS day, COUNT(*) AS approvals
+FROM return_events WHERE step = 'refund_approved' AND substr(event_at, 1, 7) = '2025-07'
+GROUP BY day ORDER BY day;
+
+OUTPUT
+day	                          approvals
+2025-07-01	                     31
+2025-07-08	                     65
+2025-07-11	                     44
+2025-07-15	                     47
+2025-07-18	                     41
+2025-07-22	                     48
+2025-07-25	                     43
+2025-07-29	                     37
+
+
